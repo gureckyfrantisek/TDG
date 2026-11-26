@@ -22,8 +22,12 @@ var direction = 1
 func _ready():
 	if side == "left":
 		direction = 1
+		collision_layer = 1
+		collision_mask = 6
 	else:
 		direction = -1
+		collision_layer = 2
+		collision_mask = 5
 		$AnimatedSprite2D.flip_h = true
 		$AnimatedSprite2D.modulate = Color.RED
 		
@@ -32,4 +36,6 @@ func _ready():
 func _physics_process(delta):
 	if movement_speed == null or direction == null:
 		return
-	position.x += delta * movement_speed * direction
+	
+	velocity.x = movement_speed * direction
+	move_and_slide()

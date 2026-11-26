@@ -80,6 +80,12 @@ unit_10={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="left_units"
+2d_physics/layer_2="right_units"
+2d_physics/layer_3="terrain"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
