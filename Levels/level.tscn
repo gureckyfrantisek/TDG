@@ -14,11 +14,10 @@ script = ExtResource("1_gtnvv")
 [node name="Spawners" type="Node" parent="." unique_id=1921873976]
 
 [node name="Left" parent="Spawners" unique_id=517699731 instance=ExtResource("2_xto7t")]
-position = Vector2(64, 340)
+position = Vector2(40, 160)
 
 [node name="Right" parent="Spawners" unique_id=1991625617 instance=ExtResource("2_xto7t")]
-visible = false
-position = Vector2(580, 340)
+position = Vector2(280, 160)
 side = "right"
 
 [node name="Audio" type="Node" parent="." unique_id=1851186274]
@@ -26,6 +25,6 @@ side = "right"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1005024158]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1211514023]
-position = Vector2(1484.9999, 187)
+position = Vector2(1512, 33)
 scale = Vector2(0.6027777, 0.6027777)
 texture = ExtResource("2_gtnvv")

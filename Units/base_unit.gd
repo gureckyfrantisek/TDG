@@ -10,10 +10,12 @@ var current_health = max_health # max health and health are used for health bar
 @export var input_cooldown = 10 # in seconds
 var is_moving = true
 var can_attack = true
+var is_fighting = false
 var detected_enemies = []
 @export var cost = 50
 @export var kill_cost = 60
 @onready var collision_area = $Area2D
+
 
 var attack_cooldown_timer = Timer.new()
 
@@ -50,29 +52,27 @@ func _ready():
 
 
 func _physics_process(delta):
-	if movement_speed == null or direction == null:
-		return
-	
-	velocity.x = movement_speed * direction
-	
-	if velocity.x >= 0.1:
+	if is_fighting:
+		velocity.x = 0
+		# $AnimatedSprite2D.play("idle")
+	else:
+		velocity.x = movement_speed * direction
 		$AnimatedSprite2D.play("moving")
-	
+
 	move_and_slide()
 	
 
 func handle_attack():
-	if len(detected_enemies) == 0:
+	clean_detected_enemies()
+
+	if detected_enemies.is_empty():
 		return
-	
+
 	$AnimatedSprite2D.play("attack")
-	
+
 	for enemy in detected_enemies:
 		deal_damage(enemy)
-	
-	#$AnimatedSprite2D.play("idle")
-	
-	# Restart the timer
+
 	attack_cooldown_timer.start()
 	print(attack_cooldown_timer.time_left)
 	
@@ -87,29 +87,41 @@ func take_damage(enemy_damage):
 	
 func deal_damage(body):
 	body.take_damage(damage)
+	
+func clean_detected_enemies():
+	detected_enemies = detected_enemies.filter(
+		func(enemy): return is_instance_valid(enemy)
+	)
 
 func _on_area2D_body_entered(body):
 	if body.has_method("take_damage"):
 		detected_enemies.append(body)
+		is_fighting = true
 		$AnimatedSprite2D.play("idle")
-	
+
 	if attack_cooldown_timer.is_stopped():
 		handle_attack()
 	
 
 func _on_area2D_body_exited(body):
-	pass
-	#if not body.has_method("take_damage"):
-		#return
-		#
-	#for i in range(len(detected_enemies)):
-		#if detected_enemies[i] == body:
-			#detected_enemies.pop_at(i)
+	if not body.has_method("take_damage"):
+		return
+
+	detected_enemies.erase(body)
+
+	if detected_enemies.is_empty():
+		is_fighting = false
 
 func _on_attack_cooldown_timer_timeout():
 	print("TIMEOUT")
 	handle_attack()
 
 func _on_animated_sprite_animation_finished():
+	# if the annimation was attack, play idle
 	if $AnimatedSprite2D.animation == "attack":
 		$AnimatedSprite2D.play("idle")
+		
+		# if there are no enemies, stop fighting
+		if detected_enemies.is_empty():
+			is_fighting = false
+		
