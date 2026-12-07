@@ -4,6 +4,6 @@ func _ready():
 	movement_speed = 25
 	max_health = 80
 	damage = 67
-	attack_cooldown = 3
+	attack_cooldown = 10
 	input_cooldown = 10
 	super._ready()

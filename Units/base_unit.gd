@@ -37,6 +37,13 @@ func _ready():
 		collision_mask = 5
 		collision_area.collision_mask = 5
 		$AnimatedSprite2D.flip_h = true
+		# Should flip the body collision shape, but does not work?
+		var xx := absf($CollisionShape2D.position.x)
+		$CollisionShape2D.position.x = -xx
+		# Flips attack detection collision shape
+		var x := absf($Area2D/CollisionShape2D.position.x)
+		$Area2D/CollisionShape2D.position.x = -x
+		
 		$AnimatedSprite2D.modulate = Color.RED
 		
 	collision_area.body_entered.connect(_on_area2D_body_entered)
