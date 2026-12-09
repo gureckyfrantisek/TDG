@@ -42,7 +42,7 @@ func _ready():
 		
 	collision_area.body_entered.connect(_on_area2D_body_entered)
 	collision_area.body_exited.connect(_on_area2D_body_exited)
-	collision_area.body_exited.connect(_on_area_2d_area_entered)
+	collision_area.area_entered.connect(_on_area_2d_area_entered)
 	
 	# Timer setup
 	attack_cooldown_timer.wait_time = attack_cooldown
