@@ -24,6 +24,10 @@ side = "right"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1005024158]
 
+[node name="VictoryLabel" type="Label" parent="CanvasLayer" unique_id=255683431]
+offset_right = 40.0
+offset_bottom = 23.0
+
 [node name="Background" type="Sprite2D" parent="." unique_id=1211514023]
 position = Vector2(1512, 33)
 scale = Vector2(0.6027777, 0.6027777)

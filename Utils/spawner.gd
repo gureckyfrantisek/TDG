@@ -1,5 +1,7 @@
 extends Node2D
 
+var current_health = 500
+
 @export_enum("left", "right") var side = "left"
 
 @export var unit_mapping = {
@@ -16,12 +18,25 @@ extends Node2D
 }
 
 @onready var level_node = get_parent()
+@onready var hp_label = $HPLabel
+@onready var area2D = $Area2D
+
+signal spawner_died
 
 func _ready():
-	if side == "right":
+	if side == "left":
+		area2D.collision_layer = 1
+		area2D.collision_mask = 6
+	else:
+		area2D.collision_layer = 2
+		area2D.collision_mask = 5
+		
 		$AnimatedSprite2D.flip_h = true
 		
 	$AnimatedSprite2D.play("idle")
+	
+	hp_label.text = str(current_health)
+	print(hp_label.text)
 
 func spawn_unit(unit_resource: Resource) -> void:
 	if not unit_resource:
@@ -52,3 +67,14 @@ func _input(event: InputEvent) -> void:
 				
 			var loaded = load(scene_path)
 			spawn_unit(loaded)
+
+func take_damage(enemy_damage):
+	current_health -= enemy_damage
+	print("HP left: ", current_health)
+	if current_health <= 0:
+		print("AHHHHH from spawner")
+		spawner_died.emit(side)
+		queue_free()
+	
+	# Update the label
+	hp_label.text = str(current_health)

@@ -16,7 +16,6 @@ var detected_enemies = []
 @export var kill_cost = 60
 @onready var collision_area = $Area2D
 
-
 var attack_cooldown_timer = Timer.new()
 
 # Movement management
@@ -29,18 +28,21 @@ func _ready():
 	if side == "left":
 		direction = 1
 		collision_layer = 1
-		collision_area.collision_mask = 6
 		collision_mask = 6
+		collision_area.collision_layer = 1
+		collision_area.collision_mask = 6
 	else:
 		direction = -1
 		collision_layer = 2
 		collision_mask = 5
+		collision_area.collision_layer = 2
 		collision_area.collision_mask = 5
 		$AnimatedSprite2D.flip_h = true
 		$AnimatedSprite2D.modulate = Color.RED
 		
 	collision_area.body_entered.connect(_on_area2D_body_entered)
 	collision_area.body_exited.connect(_on_area2D_body_exited)
+	collision_area.body_exited.connect(_on_area_2d_area_entered)
 	
 	# Timer setup
 	attack_cooldown_timer.wait_time = attack_cooldown
@@ -58,7 +60,7 @@ func _physics_process(delta):
 	else:
 		velocity.x = movement_speed * direction
 		$AnimatedSprite2D.play("moving")
-
+	
 	move_and_slide()
 	
 
@@ -112,6 +114,7 @@ func _on_area2D_body_exited(body):
 	if detected_enemies.is_empty():
 		is_fighting = false
 
+
 func _on_attack_cooldown_timer_timeout():
 	print("TIMEOUT")
 	handle_attack()
@@ -125,3 +128,14 @@ func _on_animated_sprite_animation_finished():
 		if detected_enemies.is_empty():
 			is_fighting = false
 		
+
+func _on_area_2d_area_entered(area: Area2D):
+	print("Found area")
+	var parent = area.get_parent()
+	if parent.has_method("take_damage"):
+		detected_enemies.append(parent)
+		is_fighting = true
+		$AnimatedSprite2D.play("idle")
+
+	if attack_cooldown_timer.is_stopped():
+		handle_attack()
