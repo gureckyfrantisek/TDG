@@ -43,6 +43,7 @@ func _ready():
 	collision_area.body_entered.connect(_on_area2D_body_entered)
 	collision_area.body_exited.connect(_on_area2D_body_exited)
 	collision_area.area_entered.connect(_on_area_2d_area_entered)
+	collision_area.area_exited.connect(_on_area_2d_area_exited)
 	
 	# Timer setup
 	attack_cooldown_timer.wait_time = attack_cooldown
@@ -68,6 +69,7 @@ func handle_attack():
 	clean_detected_enemies()
 
 	if detected_enemies.is_empty():
+		is_fighting = false
 		return
 
 	$AnimatedSprite2D.play("attack")
@@ -128,6 +130,13 @@ func _on_animated_sprite_animation_finished():
 		if detected_enemies.is_empty():
 			is_fighting = false
 		
+
+func _on_area_2d_area_exited(area: Area2D):
+	detected_enemies.erase(area.get_parent())
+	clean_detected_enemies()
+	if detected_enemies.is_empty():
+		is_fighting = false
+
 
 func _on_area_2d_area_entered(area: Area2D):
 	print("Found area")
