@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dbqj7m3mt3eut" path="res://Utils/spawner.gd" id="1_yp5lu"]
 [ext_resource type="Texture2D" uid="uid://clxqt3ghg4erc" path="res://Assets/Visual/towers/base_fantasy_style-Sheet.png" id="2_jv884"]
-[ext_resource type="Texture2D" uid="uid://bnpovw6x4olc" path="res://icon.svg" id="2_ttk4a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhpxb"]
 atlas = ExtResource("2_jv884")
@@ -234,12 +233,6 @@ position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_typgc")
 animation = &"idle"
 frame_progress = 0.084741145
-
-[node name="Icon" type="Sprite2D" parent="." unique_id=2099672395]
-visible = false
-modulate = Color(0, 1, 0, 1)
-position = Vector2(0, -64)
-texture = ExtResource("2_ttk4a")
 
 [node name="HPLabel" type="Label" parent="." unique_id=78416520]
 texture_filter = 1

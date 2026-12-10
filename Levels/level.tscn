@@ -7,8 +7,6 @@
 [node name="Level" type="Node2D" unique_id=1063611518]
 script = ExtResource("1_gtnvv")
 
-[node name="Units" type="Node" parent="." unique_id=690463428]
-
 [node name="Spawners" type="Node" parent="." unique_id=1921873976]
 
 [node name="Left" parent="Spawners" unique_id=517699731 instance=ExtResource("2_xto7t")]
@@ -18,28 +16,39 @@ position = Vector2(40, 160)
 position = Vector2(280, 160)
 side = "right"
 
+[node name="Units" type="Node" parent="." unique_id=690463428]
+
 [node name="Audio" type="Node" parent="." unique_id=1851186274]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1005024158]
 
-[node name="VictoryLabel" type="Label" parent="CanvasLayer" unique_id=255683431]
+[node name="EndScreen" type="Control" parent="CanvasLayer" unique_id=1929915000]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VictoryLabel" type="Label" parent="CanvasLayer/EndScreen" unique_id=255683431]
 texture_filter = 1
+layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 23.0
+offset_bottom = 35.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 25
-text = "TEST"
 horizontal_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=683497827]
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/EndScreen" unique_id=683497827]
+layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MainMenuButton" type="Button" parent="CanvasLayer/CenterContainer" unique_id=235681176]
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/EndScreen/CenterContainer" unique_id=235681176]
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Return to menu"

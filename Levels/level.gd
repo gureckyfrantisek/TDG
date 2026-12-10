@@ -1,7 +1,8 @@
 extends Node2D
 
-@onready var victory_label = $CanvasLayer/VictoryLabel
-@onready var main_menu_button = $CanvasLayer/CenterContainer/MainMenuButton
+@onready var end_screen = $CanvasLayer/EndScreen
+@onready var victory_label = $CanvasLayer/EndScreen/VictoryLabel
+@onready var main_menu_button = $CanvasLayer/EndScreen/CenterContainer/MainMenuButton
 
 func _ready():
 	init_round()
@@ -15,10 +16,11 @@ func init_round():
 	$Spawners/Left.spawner_died.connect(_on_spawner_died)
 	$Spawners/Right.spawner_died.connect(_on_spawner_died)
 	
-	# Menu button
-	main_menu_button.visible = false
-	main_menu_button.process_mode = Node.PROCESS_MODE_ALWAYS
+	# End screen
+	end_screen.visible = false
 	
+	# Menu button
+	main_menu_button.process_mode = Node.PROCESS_MODE_ALWAYS
 	main_menu_button.pressed.connect(_on_main_menu_button_pressed)
 
 func announce_victory(side):
@@ -28,7 +30,7 @@ func announce_victory(side):
 		victory_label.text = "Left victory!"
 
 func handle_game_end():
-	main_menu_button.visible = true
+	end_screen.visible = true
 	# Stop the game and movement
 	process_mode = Node.PROCESS_MODE_DISABLED
 
