@@ -8,12 +8,12 @@ var current_health = 500
 	"unit_1": "res://Units/tank.tscn",
 	"unit_2": "res://Units/base_unit.tscn",
 	"unit_3": "res://Units/pesek.tscn",
-	"unit_4": "",
+	"unit_4": "res://Units/kamikatze.tscn",
 	"unit_5": "",
 	"unit_6": "res://Units/tank.tscn",
 	"unit_7": "res://Units/base_unit.tscn",
 	"unit_8": "res://Units/pesek.tscn",
-	"unit_9": "",
+	"unit_9": "res://Units/kamikatze.tscn",
 	"unit_10": ""
 }
 
