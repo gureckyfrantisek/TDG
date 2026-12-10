@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cw1rpj68bvi1k"]
+
+[ext_resource type="Texture2D" uid="uid://cmpyeesi7qtof" path="res://Assets/Visual/bg_forest.png" id="1_jf8mj"]
+[ext_resource type="Script" uid="uid://lknv8b78kcar" path="res://Menus/main_menu.gd" id="1_p3jrs"]
+[ext_resource type="PackedScene" uid="uid://crri1u4xre1pj" path="res://Menus/settings.tscn" id="3_at0u2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jf8mj"]
+
+[node name="MainMenu" type="Control" unique_id=1535054936]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p3jrs")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2092070011]
+position = Vector2(31.999992, 90.00001)
+scale = Vector2(0.16851851, 0.16666669)
+texture = ExtResource("1_jf8mj")
+
+[node name="Title" type="Label" parent="." unique_id=402887038]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.125
+anchor_top = 0.1
+anchor_right = 0.875
+anchor_bottom = 0.4
+theme_override_font_sizes/font_size = 25
+text = "TDG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=897493163]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_top = 0.4
+anchor_right = 0.65000004
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SingleplayerButton" type="Button" parent="ButtonsContainer" unique_id=333815209]
+texture_filter = 1
+material = SubResource("ShaderMaterial_jf8mj")
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 10
+text = "Singleplayer"
+
+[node name="MultiplayerButton" type="Button" parent="ButtonsContainer" unique_id=1341709143]
+texture_filter = 1
+material = SubResource("ShaderMaterial_jf8mj")
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 10
+text = "Multiplayer"
+
+[node name="SettingsQuitContainer" type="HBoxContainer" parent="ButtonsContainer" unique_id=648375906]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SettingsButton" type="Button" parent="ButtonsContainer/SettingsQuitContainer" unique_id=178770694]
+texture_filter = 1
+material = SubResource("ShaderMaterial_jf8mj")
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 10
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="ButtonsContainer/SettingsQuitContainer" unique_id=1213397624]
+texture_filter = 1
+material = SubResource("ShaderMaterial_jf8mj")
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 10
+text = "Quit"
+
+[node name="Settings" parent="." unique_id=1129941826 instance=ExtResource("3_at0u2")]
+layout_mode = 1

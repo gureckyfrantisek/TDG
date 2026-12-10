@@ -35,5 +35,4 @@ func handle_game_end():
 	process_mode = Node.PROCESS_MODE_DISABLED
 
 func _on_main_menu_button_pressed():
-	# get_tree().change_scene_to_file("res://Menus/main_menu.tscn")
-	pass
+	get_tree().change_scene_to_file("res://Menus/main_menu.tscn")

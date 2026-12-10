@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TDG"
-run/main_scene="uid://jxe2yyn6gmnh"
+run/main_scene="uid://cw1rpj68bvi1k"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

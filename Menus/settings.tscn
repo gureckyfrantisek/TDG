@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://crri1u4xre1pj"]
+
+[ext_resource type="Script" uid="uid://c8dflevuwxh36" path="res://Menus/settings.gd" id="1_6dxyr"]
+
+[node name="Settings" type="Control" unique_id=1129941826]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6dxyr")
+
+[node name="Background" type="ColorRect" parent="." unique_id=500507058]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47843137)
+
+[node name="Title" type="Label" parent="." unique_id=90161945]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.15
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeybindTab" type="Control" parent="." unique_id=2111356677]
+layout_mode = 1
+anchor_top = 0.15
+anchor_right = 1.0
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AudioTab" type="Control" parent="." unique_id=314147170]
+layout_mode = 1
+anchor_top = 0.15
+anchor_right = 1.0
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SaveExitContainer" type="HBoxContainer" parent="." unique_id=1038844756]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25
+anchor_top = 0.8
+anchor_right = 0.75
+anchor_bottom = 1.0
