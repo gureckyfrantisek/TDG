@@ -7,8 +7,6 @@
 [node name="Level" type="Node2D" unique_id=1063611518]
 script = ExtResource("1_gtnvv")
 
-[node name="Timer" type="Timer" parent="." unique_id=1396201284]
-
 [node name="Units" type="Node" parent="." unique_id=690463428]
 
 [node name="Spawners" type="Node" parent="." unique_id=1921873976]
@@ -25,10 +23,30 @@ side = "right"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1005024158]
 
 [node name="VictoryLabel" type="Label" parent="CanvasLayer" unique_id=255683431]
-offset_right = 40.0
+texture_filter = 1
+anchors_preset = 10
+anchor_right = 1.0
 offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 25
+text = "TEST"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=683497827]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuButton" type="Button" parent="CanvasLayer/CenterContainer" unique_id=235681176]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Return to menu"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1211514023]
-position = Vector2(1512, 33)
-scale = Vector2(0.6027777, 0.6027777)
+position = Vector2(160, 90.00001)
+scale = Vector2(0.16851851, 0.16666669)
 texture = ExtResource("2_gtnvv")
+
+[node name="Timer" type="Timer" parent="." unique_id=1396201284]
