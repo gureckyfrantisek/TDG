@@ -4,7 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://d2k2njvjvqglk" path="res://Assets/Visual/pesek_animace/pesek-utok.png" id="2_jtntq"]
 [ext_resource type="Texture2D" uid="uid://dkpsp2so5sn0v" path="res://Assets/Visual/pesek_animace/pesek-Sheet.png" id="3_jtntq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbhrp"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtntq"]
+size = Vector2(14, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1714i"]
 atlas = ExtResource("2_jtntq")
@@ -184,15 +185,18 @@ radius = 15.0
 [node name="Pesek" type="CharacterBody2D" unique_id=2065663060]
 script = ExtResource("1_k7vl0")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1101638434]
-shape = SubResource("RectangleShape2D_jbhrp")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=696828470]
+position = Vector2(1, -12)
+shape = SubResource("RectangleShape2D_jtntq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1285629248]
 texture_filter = 1
+position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_bkpv2")
 animation = &"moving"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1766739830]
+position = Vector2(0, -12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=645056044]
 shape = SubResource("CircleShape2D_o44np")
