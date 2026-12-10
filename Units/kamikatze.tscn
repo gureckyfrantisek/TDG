@@ -328,18 +328,18 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f2rpb"]
-size = Vector2(32, 28)
+size = Vector2(35, 28)
 
 [node name="kamikatze" type="CharacterBody2D" unique_id=1770177932]
 script = ExtResource("1_xo6h0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1213927268]
-position = Vector2(-7, 7)
+position = Vector2(0, -11)
 shape = SubResource("RectangleShape2D_lvj78")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=252790079]
 texture_filter = 1
-position = Vector2(0, -2)
+position = Vector2(0, -20)
 sprite_frames = SubResource("SpriteFrames_twmft")
 animation = &"moving"
 
@@ -347,5 +347,5 @@ animation = &"moving"
 position = Vector2(0, -2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1472307081]
-position = Vector2(6, 6)
+position = Vector2(9.5, -12)
 shape = SubResource("RectangleShape2D_f2rpb")
