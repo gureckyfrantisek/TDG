@@ -328,7 +328,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f2rpb"]
-size = Vector2(35, 28)
+size = Vector2(70, 28)
 
 [node name="kamikatze" type="CharacterBody2D" unique_id=1770177932]
 script = ExtResource("1_xo6h0")
@@ -347,5 +347,5 @@ animation = &"moving"
 position = Vector2(0, -2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1472307081]
-position = Vector2(9.5, -12)
+position = Vector2(27, -12)
 shape = SubResource("RectangleShape2D_f2rpb")

@@ -1,6 +1,7 @@
 extends Node2D
 
 var current_health = 500
+var is_spawner = true
 
 @export_enum("left", "right") var side = "left"
 
