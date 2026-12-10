@@ -17,7 +17,7 @@ var current_health = 500
 	"unit_10": ""
 }
 
-@onready var level_node = get_parent()
+@onready var units_node = get_node(^"../../Units")
 @onready var hp_label = $HPLabel
 @onready var area2D = $Area2D
 
@@ -45,7 +45,7 @@ func spawn_unit(unit_resource: Resource) -> void:
 	var child = unit_resource.instantiate()
 	child.global_position = global_position
 	child.side = side
-	level_node.add_child(child)
+	units_node.add_child(child)
 	
 func _input(event: InputEvent) -> void:
 	var start_index: int = 1
