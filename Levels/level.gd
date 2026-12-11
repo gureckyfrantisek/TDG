@@ -17,7 +17,7 @@ func init_round():
 	$Spawners/Right.spawner_died.connect(_on_spawner_died)
 	
 	# End screen
-	end_screen.visible = false
+	end_screen.hide()
 	
 	# Menu button
 	main_menu_button.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -30,7 +30,7 @@ func announce_victory(side):
 		victory_label.text = "Left victory!"
 
 func handle_game_end():
-	end_screen.visible = true
+	end_screen.show()
 	# Stop the game and movement
 	process_mode = Node.PROCESS_MODE_DISABLED
 

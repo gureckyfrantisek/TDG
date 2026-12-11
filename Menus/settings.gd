@@ -7,7 +7,7 @@ extends Control
 
 func _ready() -> void:
 	# This node always starts hidden
-	visible = false
+	hide()
 	
 	# Connect signals
 	save_button.pressed.connect(_on_save_button_pressed)
