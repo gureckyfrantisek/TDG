@@ -15,6 +15,7 @@ var detected_enemies = []
 @export var cost = 50
 @export var kill_cost = 60
 @onready var collision_area = $Area2D
+@onready var collision_area_shape = $Area2D/CollisionShape2D
 var is_spawner = false
 
 var attack_cooldown_timer = Timer.new()
@@ -39,6 +40,8 @@ func _ready():
 		collision_area.collision_layer = 2
 		collision_area.collision_mask = 5
 		$AnimatedSprite2D.flip_h = true
+		# flip attack collision box
+		collision_area_shape.position.x = -collision_area_shape.position.x
 		$AnimatedSprite2D.modulate = Color.RED
 		
 	collision_area.body_entered.connect(_on_area2D_body_entered)
@@ -114,9 +117,6 @@ func _on_area2D_body_exited(body):
 
 	detected_enemies.erase(body)
 
-	if detected_enemies.is_empty():
-		is_fighting = false
-
 
 func _on_attack_cooldown_timer_timeout():
 	print("TIMEOUT")
@@ -124,6 +124,7 @@ func _on_attack_cooldown_timer_timeout():
 
 func _on_animated_sprite_animation_finished():
 	# if the annimation was attack, play idle
+
 	if $AnimatedSprite2D.animation == "attack":
 		$AnimatedSprite2D.play("idle")
 		
@@ -140,14 +141,12 @@ func _on_area_2d_area_exited(area: Area2D):
 	
 	detected_enemies.erase(parent)
 	clean_detected_enemies()
-	if detected_enemies.is_empty():
-		is_fighting = false
 
 
 func _on_area_2d_area_entered(area: Area2D):
 	print("Found area")
 	var parent = area.get_parent()
-	
+
 	if not parent.is_spawner:
 		return
 		

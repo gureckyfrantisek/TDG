@@ -293,7 +293,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7im0l")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 5.0
 }, {
@@ -341,7 +341,7 @@ shape = SubResource("RectangleShape2D_lvj78")
 texture_filter = 1
 position = Vector2(0, -20)
 sprite_frames = SubResource("SpriteFrames_twmft")
-animation = &"moving"
+animation = &"attack"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=193488415]
 position = Vector2(0, -2)

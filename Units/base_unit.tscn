@@ -179,8 +179,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_01olx"]
-radius = 15.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtntq"]
+size = Vector2(12, 24)
 
 [node name="BaseUnit" type="CharacterBody2D" unique_id=2065663060]
 script = ExtResource("1_rkv88")
@@ -194,13 +194,11 @@ texture_filter = 1
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_typgc")
 animation = &"attack"
-frame = 8
-frame_progress = 1.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1137135338]
 position = Vector2(0, -12)
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1191710064]
-position = Vector2(1, 0)
-shape = SubResource("CircleShape2D_01olx")
+position = Vector2(7, 0)
+shape = SubResource("RectangleShape2D_jtntq")

@@ -179,8 +179,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_o44np"]
-radius = 15.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_01olx"]
+size = Vector2(12, 24)
 
 [node name="Pesek" type="CharacterBody2D" unique_id=2065663060]
 script = ExtResource("1_k7vl0")
@@ -199,4 +199,5 @@ animation = &"moving"
 position = Vector2(0, -12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=645056044]
-shape = SubResource("CircleShape2D_o44np")
+position = Vector2(7, 0)
+shape = SubResource("RectangleShape2D_01olx")
