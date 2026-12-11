@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://brfhb87ydrs84" path="res://Units/tank.gd" id="1_6lwfj"]
 [ext_resource type="Texture2D" uid="uid://mxpntychfy31" path="res://Assets/Visual/pesek_animace/pesek-Sheet-new.png" id="3_8ytds"]
 [ext_resource type="Texture2D" uid="uid://dkpsp2so5sn0v" path="res://Assets/Visual/pesek_animace/pesek-Sheet.png" id="3_o44np"]
+[ext_resource type="PackedScene" uid="uid://b4cs67dqtq7d2" path="res://Utils/health_bar.tscn" id="4_8ytds"]
+[ext_resource type="Texture2D" uid="uid://cw6h3hn55i1ud" path="res://Assets/Visual/health_bar/health_bar_under.png" id="5_cjxox"]
+[ext_resource type="Texture2D" uid="uid://dq2pgndvyhqkd" path="res://Assets/Visual/health_bar/health_bar_over.png" id="6_iwg7l"]
+[ext_resource type="Texture2D" uid="uid://c3irfvyba8fnm" path="res://Assets/Visual/health_bar/health_bar_progress.png" id="7_p054g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o44np"]
 size = Vector2(14, 24)
@@ -213,3 +217,14 @@ position = Vector2(0, -12)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=266016137]
 position = Vector2(7, 0)
 shape = SubResource("RectangleShape2D_bkpv2")
+
+[node name="HealthBar" parent="." unique_id=1309964605 node_paths=PackedStringArray("unit") instance=ExtResource("4_8ytds")]
+offset_left = -12.0
+offset_top = -32.0
+offset_right = 52.0
+offset_bottom = 8.0
+texture_under = ExtResource("5_cjxox")
+texture_over = ExtResource("6_iwg7l")
+texture_progress = ExtResource("7_p054g")
+unit = NodePath("..")
+metadata/_edit_use_anchors_ = true

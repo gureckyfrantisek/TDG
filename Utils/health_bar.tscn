@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b4cs67dqtq7d2"]
+
+[ext_resource type="Script" uid="uid://dl1v2vbd6ywa3" path="res://Utils/health_bar.gd" id="1_emekt"]
+[ext_resource type="Texture2D" uid="uid://dhm4x7wdhhvfk" path="res://Assets/Visual/health_bar/healthbarUnder.png" id="1_q8qyv"]
+[ext_resource type="Texture2D" uid="uid://chl0apucaq5h8" path="res://Assets/Visual/health_bar/healthbarProgress.png" id="2_3y8gc"]
+
+[node name="HealthBar" type="TextureProgressBar" unique_id=1309964605]
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+value = 81.0
+texture_under = ExtResource("1_q8qyv")
+texture_progress = ExtResource("2_3y8gc")
+script = ExtResource("1_emekt")
