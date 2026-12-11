@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Unit
 
+signal healthChanged(current_health)
+
 # Common params to override
 @export var movement_speed = 100
 @export var max_health = 100
@@ -17,6 +19,7 @@ var detected_enemies = []
 @onready var collision_area = $Area2D
 @onready var collision_area_shape = $Area2D/CollisionShape2D
 var is_spawner = false
+@onready var health_bar: TextureProgressBar = $CanvasLayer/HealthBar
 
 var attack_cooldown_timer = Timer.new()
 
@@ -85,6 +88,7 @@ func handle_attack():
 func take_damage(enemy_damage):
 	current_health -= enemy_damage
 	print("HP left: ", current_health)
+	healthChanged.emit(current_health)
 	if current_health <= 0:
 		print("AHHHHH")
 		queue_free()
