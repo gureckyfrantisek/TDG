@@ -76,10 +76,7 @@ func handle_attack():
 		is_fighting = false
 		return
 
-	$AnimatedSprite2D.play("attack")
-
-	for enemy in detected_enemies:
-		deal_damage(enemy)
+	$AnimatedSprite2D.play("attack_prefire")
 
 	attack_cooldown_timer.start()
 	print(attack_cooldown_timer.time_left)
@@ -105,7 +102,7 @@ func _on_area2D_body_entered(body):
 	if body.has_method("take_damage"):
 		detected_enemies.append(body)
 		is_fighting = true
-		$AnimatedSprite2D.play("idle")
+		#$AnimatedSprite2D.play("idle")
 
 	if attack_cooldown_timer.is_stopped():
 		handle_attack()
@@ -124,13 +121,20 @@ func _on_attack_cooldown_timer_timeout():
 
 func _on_animated_sprite_animation_finished():
 	# if the annimation was attack, play idle
-
-	if $AnimatedSprite2D.animation == "attack":
+	if $AnimatedSprite2D.animation == "attack_postfire":
 		$AnimatedSprite2D.play("idle")
 		
 		# if there are no enemies, stop fighting
 		if detected_enemies.is_empty():
 			is_fighting = false
+			
+	if $AnimatedSprite2D.animation == "attack_prefire":
+		clean_detected_enemies()
+		
+		for enemy in detected_enemies:
+			deal_damage(enemy)
+		
+		$AnimatedSprite2D.play("attack_postfire")
 		
 
 func _on_area_2d_area_exited(area: Area2D):
@@ -155,7 +159,7 @@ func _on_area_2d_area_entered(area: Area2D):
 		
 	detected_enemies.append(parent)
 	is_fighting = true
-	$AnimatedSprite2D.play("idle")
+	#$AnimatedSprite2D.play("idle")
 
 	if attack_cooldown_timer.is_stopped():
 		handle_attack()
