@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dkg04wwa3e4i0"]
+
+[ext_resource type="Script" uid="uid://drqa3beijkj2t" path="res://Menus/pause_menu.gd" id="1_i2531"]
+[ext_resource type="PackedScene" uid="uid://crri1u4xre1pj" path="res://Menus/settings.tscn" id="2_ik086"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i2531"]
+
+[node name="PauseMenu" type="Control" unique_id=1230566906]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i2531")
+
+[node name="Background" type="ColorRect" parent="." unique_id=708549817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47843137)
+
+[node name="Title" type="Label" parent="." unique_id=1008585665]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.125
+anchor_top = 0.1
+anchor_right = 0.875
+anchor_bottom = 0.4
+theme_override_font_sizes/font_size = 25
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsQuitContainer" type="HBoxContainer" parent="." unique_id=1747685306]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3
+anchor_top = 0.6
+anchor_right = 0.7
+anchor_bottom = 0.7
+size_flags_vertical = 3
+alignment = 1
+
+[node name="SettingsButton" type="Button" parent="SettingsQuitContainer" unique_id=285361562]
+texture_filter = 1
+material = SubResource("ShaderMaterial_i2531")
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 10
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="SettingsQuitContainer" unique_id=103337697]
+texture_filter = 1
+material = SubResource("ShaderMaterial_i2531")
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 10
+text = "Quit game"
+
+[node name="Settings" parent="." unique_id=1129941826 instance=ExtResource("2_ik086")]
+visible = false
+layout_mode = 1

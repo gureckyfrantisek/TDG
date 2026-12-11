@@ -34,5 +34,8 @@ func handle_game_end():
 	# Stop the game and movement
 	process_mode = Node.PROCESS_MODE_DISABLED
 
-func _on_main_menu_button_pressed():
+func return_to_menu():
 	get_tree().change_scene_to_file("res://Menus/main_menu.tscn")
+
+func _on_main_menu_button_pressed():
+	return_to_menu()
