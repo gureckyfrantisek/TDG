@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://cmmpoeu4by10t"]
+
+[ext_resource type="Script" uid="uid://ygasm4iix4d2" path="res://UI/unit_icon_bar.gd" id="1_fqxgw"]
+[ext_resource type="PackedScene" uid="uid://4u0v0nt2hs06" path="res://UI/unit_icon.tscn" id="2_vm0wk"]
+
+[node name="UnitIconBar" type="Control" unique_id=212632960]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fqxgw")
+
+[node name="Left" type="Control" parent="." unique_id=299394923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UnitIcon1" parent="Left" unique_id=1836918268 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="UnitIcon2" parent="Left" unique_id=1206929647 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 8.0
+offset_right = 28.0
+offset_bottom = 8.0
+
+[node name="UnitIcon3" parent="Left" unique_id=701210695 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 48.0
+offset_top = 8.0
+offset_right = 48.0
+offset_bottom = 8.0
+
+[node name="UnitIcon4" parent="Left" unique_id=843204835 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 68.0
+offset_top = 8.0
+offset_right = 68.0
+offset_bottom = 8.0
+
+[node name="UnitIcon5" parent="Left" unique_id=690302697 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 88.0
+offset_top = 8.0
+offset_right = 88.0
+offset_bottom = 8.0
+
+[node name="Right" type="Control" parent="." unique_id=249265422]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UnitIcon1" parent="Right" unique_id=23261766 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 216.0
+offset_top = 8.0
+offset_right = 216.0
+offset_bottom = 8.0
+
+[node name="UnitIcon2" parent="Right" unique_id=1988011593 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 236.0
+offset_top = 8.0
+offset_right = 236.0
+offset_bottom = 8.0
+
+[node name="UnitIcon3" parent="Right" unique_id=489246091 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 256.0
+offset_top = 8.0
+offset_right = 256.0
+offset_bottom = 8.0
+
+[node name="UnitIcon4" parent="Right" unique_id=1969097663 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 276.0
+offset_top = 8.0
+offset_right = 276.0
+offset_bottom = 8.0
+
+[node name="UnitIcon5" parent="Right" unique_id=12027474 instance=ExtResource("2_vm0wk")]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 296.0
+offset_top = 8.0
+offset_right = 296.0
+offset_bottom = 8.0

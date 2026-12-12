@@ -6,6 +6,9 @@ extends Node2D
 
 @onready var left_spawner = $Spawners/Left
 @onready var right_spawner = $Spawners/Right
+@onready var unit_icon_bar = $CanvasLayer/UnitIconBar
+
+signal unit_spawned
 
 var game_settings = {
 	"left": {
@@ -40,6 +43,7 @@ func _ready():
 	init_round()
 
 func _input(event: InputEvent) -> void:
+	print("Input received: ", event.as_text())
 	if not event.is_pressed() or event.is_echo():
 		return
 	
@@ -47,6 +51,8 @@ func _input(event: InputEvent) -> void:
 		for i in range(1, 6):
 			var action = side + "_unit_" + str(i)
 			
+			print(action, " exists: ", InputMap.has_action(action))
+			print(action, " matches: ", event.is_action_pressed(action))
 			if event.is_action_pressed(action):
 				handle_spawn(side, "unit_" + str(i))
 				return
@@ -65,6 +71,10 @@ func init_round():
 	
 	# Init unit timers
 	setup_unit_timers()
+	
+	# Setup cooldown icons
+	unit_icon_bar.set_game_settings(game_settings)
+	unit_spawned.connect(unit_icon_bar._on_unit_spawned)
 
 func announce_victory(side):
 	if side == "left":
@@ -109,6 +119,9 @@ func setup_unit_timers():
 		var unit_id = "unit_" + str(i)
 		set_unit_timer("left", unit_id)
 		set_unit_timer("right", unit_id)
+		
+	print("Initialized timers:")
+	print(unit_timers)
 
 func get_unit_timer(side, unit_id):
 	return unit_timers.get(side).get(unit_id)
@@ -135,6 +148,9 @@ func can_spawn(side, unit_id):
 	var timer = get_unit_timer(side, unit_id)
 	var unit_cost = get_unit_cost(side, unit_id)
 	
+	if not timer or not unit_cost:
+		return false
+
 	if not timer.is_stopped():
 		return false
 	
@@ -146,6 +162,7 @@ func can_spawn(side, unit_id):
 	return true
 
 func handle_spawn(side, unit_id):
+	print("Attempting spawn: ", side, " ", unit_id)
 	var side_units = game_settings.get(str(side), "")
 	var unit_scene_path = side_units.get(unit_id, "")
 	
@@ -165,6 +182,7 @@ func handle_spawn(side, unit_id):
 			right_spawner.spawn_unit(unit_scene)
 		
 		start_unit_timer(side, unit_id)
+		unit_spawned.emit(side, unit_id)
 
 func _on_main_menu_button_pressed():
 	return_to_menu()

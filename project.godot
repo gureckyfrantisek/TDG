@@ -27,7 +27,8 @@ window/stretch/scale_mode="integer"
 folder_colors={
 "res://Assets/": "red",
 "res://Levels/": "yellow",
-"res://Menus/": "purple"
+"res://Menus/": "purple",
+"res://UI/": "green"
 }
 
 [input]

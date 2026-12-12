@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c430h2bfwvais" path="res://Levels/level.gd" id="1_gtnvv"]
 [ext_resource type="Texture2D" uid="uid://cmpyeesi7qtof" path="res://Assets/Visual/bg_forest.png" id="2_gtnvv"]
 [ext_resource type="PackedScene" uid="uid://c3k21tif620k1" path="res://Utils/spawner.tscn" id="2_xto7t"]
+[ext_resource type="PackedScene" uid="uid://cmmpoeu4by10t" path="res://UI/unit_icon_bar.tscn" id="3_uhyyw"]
 [ext_resource type="PackedScene" uid="uid://dkg04wwa3e4i0" path="res://Menus/pause_menu.tscn" id="3_xto7t"]
 
 [node name="Level" type="Node2D" unique_id=1063611518]
@@ -53,6 +54,8 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Return to menu"
+
+[node name="UnitIconBar" parent="CanvasLayer" unique_id=212632960 instance=ExtResource("3_uhyyw")]
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=1230566906 instance=ExtResource("3_xto7t")]
 
