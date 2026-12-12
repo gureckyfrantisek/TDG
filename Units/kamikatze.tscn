@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://75mtojmc32pe" path="res://Assets/Visual/kamikatze_housenka/kamikatze.png" id="1_nu00c"]
 [ext_resource type="Script" uid="uid://c14dvlnyhh5rn" path="res://Units/kamikatze.gd" id="1_xo6h0"]
+[ext_resource type="PackedScene" uid="uid://b4cs67dqtq7d2" path="res://Utils/health_bar.tscn" id="3_4h42l"]
+[ext_resource type="Texture2D" uid="uid://cw6h3hn55i1ud" path="res://Assets/Visual/health_bar/health_bar_under.png" id="4_p0wvw"]
+[ext_resource type="Texture2D" uid="uid://dq2pgndvyhqkd" path="res://Assets/Visual/health_bar/health_bar_over.png" id="5_x0v5y"]
+[ext_resource type="Texture2D" uid="uid://c3irfvyba8fnm" path="res://Assets/Visual/health_bar/health_bar_progress.png" id="6_3g4hx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lvj78"]
 size = Vector2(30, 22)
@@ -354,3 +358,15 @@ position = Vector2(0, -2)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1472307081]
 position = Vector2(11.5, -12)
 shape = SubResource("RectangleShape2D_f2rpb")
+
+[node name="HealthBar" parent="." unique_id=1309964605 node_paths=PackedStringArray("unit") instance=ExtResource("3_4h42l")]
+offset_left = -12.0
+offset_top = -34.0
+offset_right = 52.0
+offset_bottom = 6.0
+value = 37.0
+texture_under = ExtResource("4_p0wvw")
+texture_over = ExtResource("5_x0v5y")
+texture_progress = ExtResource("6_3g4hx")
+unit = NodePath("..")
+metadata/_edit_use_anchors_ = true
