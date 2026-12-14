@@ -1,10 +1,11 @@
 extends TextureProgressBar
 
-@export var unit: Unit
+@onready var unit: Unit
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	unit.healthChanged.connect(update)
+	unit = get_parent()
+	unit.health_changed.connect(update)
 	update(unit.current_health)
 
 

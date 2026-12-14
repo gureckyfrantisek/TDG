@@ -1,7 +1,7 @@
 extends CharacterBody2D
 class_name Unit
 
-signal healthChanged(current_health)
+signal health_changed(current_health)
 
 # Common params to override
 @export var movement_speed = 100
@@ -18,10 +18,15 @@ var detected_enemies = []
 @export var kill_cost = 60
 @onready var collision_area = $Area2D
 @onready var collision_area_shape = $Area2D/CollisionShape2D
+@onready var animated_sprite = $AnimatedSprite2D
 var is_spawner = false
-@onready var health_bar: TextureProgressBar = $CanvasLayer/HealthBar
 
 var attack_cooldown_timer = Timer.new()
+
+# Health bar
+@export var health_bar_position_x = -12
+@export var health_bar_position_y = -32
+var health_bar_path = "res://Utils/health_bar.tscn"
 
 # Movement management
 @export_enum("left", "right") var side = "left"
@@ -42,10 +47,10 @@ func _ready():
 		collision_mask = 5
 		collision_area.collision_layer = 2
 		collision_area.collision_mask = 5
-		$AnimatedSprite2D.flip_h = true
+		animated_sprite.flip_h = true
 		# flip attack collision box
 		collision_area_shape.position.x = -collision_area_shape.position.x
-		$AnimatedSprite2D.modulate = Color.RED
+		animated_sprite.modulate = Color.RED
 		
 	collision_area.body_entered.connect(_on_area2D_body_entered)
 	collision_area.body_exited.connect(_on_area2D_body_exited)
@@ -58,19 +63,29 @@ func _ready():
 	attack_cooldown_timer.timeout.connect(_on_attack_cooldown_timer_timeout)
 	add_child(attack_cooldown_timer)
 	
-	$AnimatedSprite2D.animation_finished.connect(_on_animated_sprite_animation_finished)
-
+	animated_sprite.animation_finished.connect(_on_animated_sprite_animation_finished)
+	
+	# HealthBar setup
+	setup_health_bar()
 
 func _physics_process(delta):
 	if is_fighting:
 		velocity.x = 0
-		# $AnimatedSprite2D.play("idle")
+		# animated_sprite.play("idle")
 	else:
 		velocity.x = movement_speed * direction
-		$AnimatedSprite2D.play("moving")
+		animated_sprite.play("moving")
 	
 	move_and_slide()
 	
+
+func setup_health_bar():
+	var health_bar_scene = load(health_bar_path)
+	var health_bar_instance = health_bar_scene.instantiate()
+	health_bar_instance.position.x = health_bar_position_x
+	health_bar_instance.position.y = health_bar_position_y
+	
+	add_child(health_bar_instance)
 
 func handle_attack():
 	clean_detected_enemies()
@@ -79,7 +94,7 @@ func handle_attack():
 		is_fighting = false
 		return
 
-	$AnimatedSprite2D.play("attack_prefire")
+	animated_sprite.play("attack_prefire")
 
 	attack_cooldown_timer.start()
 	print(attack_cooldown_timer.time_left)
@@ -88,7 +103,7 @@ func handle_attack():
 func take_damage(enemy_damage):
 	current_health -= enemy_damage
 	print("HP left: ", current_health)
-	healthChanged.emit(current_health)
+	health_changed.emit(current_health)
 	if current_health <= 0:
 		print("AHHHHH")
 		queue_free()
@@ -106,7 +121,7 @@ func _on_area2D_body_entered(body):
 	if body.has_method("take_damage"):
 		detected_enemies.append(body)
 		is_fighting = true
-		#$AnimatedSprite2D.play("idle")
+		#animated_sprite.play("idle")
 
 	if attack_cooldown_timer.is_stopped():
 		handle_attack()
@@ -125,20 +140,20 @@ func _on_attack_cooldown_timer_timeout():
 
 func _on_animated_sprite_animation_finished():
 	# if the annimation was attack, play idle
-	if $AnimatedSprite2D.animation == "attack_postfire":
-		$AnimatedSprite2D.play("idle")
+	if animated_sprite.animation == "attack_postfire":
+		animated_sprite.play("idle")
 		
 		# if there are no enemies, stop fighting
 		if detected_enemies.is_empty():
 			is_fighting = false
 			
-	if $AnimatedSprite2D.animation == "attack_prefire":
+	if animated_sprite.animation == "attack_prefire":
 		clean_detected_enemies()
 		
 		for enemy in detected_enemies:
 			deal_damage(enemy)
 		
-		$AnimatedSprite2D.play("attack_postfire")
+		animated_sprite.play("attack_postfire")
 		
 
 func _on_area_2d_area_exited(area: Area2D):
@@ -163,7 +178,7 @@ func _on_area_2d_area_entered(area: Area2D):
 		
 	detected_enemies.append(parent)
 	is_fighting = true
-	#$AnimatedSprite2D.play("idle")
+	#animated_sprite.play("idle")
 
 	if attack_cooldown_timer.is_stopped():
 		handle_attack()

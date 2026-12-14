@@ -7,4 +7,6 @@ func _ready():
 	damage = 120
 	attack_cooldown = 10
 	input_cooldown = 10
+	health_bar_position_x = -12
+	health_bar_position_x = -34
 	super._ready()
