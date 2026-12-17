@@ -60,7 +60,6 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_6dxyr")
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 10
 text = "Save"
 
 [node name="QuitButton" type="Button" parent="SaveQuitContainer" unique_id=33517483]
@@ -68,5 +67,4 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_6dxyr")
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 10
 text = "Quit"
