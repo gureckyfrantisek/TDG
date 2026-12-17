@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://jxe2yyn6gmnh"]
 
 [ext_resource type="Script" uid="uid://c430h2bfwvais" path="res://Levels/level.gd" id="1_gtnvv"]
-[ext_resource type="Texture2D" uid="uid://cmpyeesi7qtof" path="res://Assets/Visual/bg_forest.png" id="2_gtnvv"]
 [ext_resource type="PackedScene" uid="uid://c3k21tif620k1" path="res://Utils/spawner.tscn" id="2_xto7t"]
 [ext_resource type="PackedScene" uid="uid://cmmpoeu4by10t" path="res://UI/unit_icon_bar.tscn" id="3_uhyyw"]
 [ext_resource type="PackedScene" uid="uid://dkg04wwa3e4i0" path="res://Menus/pause_menu.tscn" id="3_xto7t"]
+[ext_resource type="Texture2D" uid="uid://bpidio682clxt" path="res://Assets/Visual/backgrounds/bg_purple_clouds.png" id="5_uhyyw"]
 
 [node name="Level" type="Node2D" unique_id=1063611518]
 script = ExtResource("1_gtnvv")
@@ -63,7 +63,6 @@ text = "Return to menu"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1211514023]
 position = Vector2(160, 90.00001)
-scale = Vector2(0.16851851, 0.16666669)
-texture = ExtResource("2_gtnvv")
+texture = ExtResource("5_uhyyw")
 
 [node name="Timer" type="Timer" parent="." unique_id=1396201284]
