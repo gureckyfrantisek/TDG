@@ -237,10 +237,9 @@ frame_progress = 0.084741145
 [node name="HPLabel" type="Label" parent="." unique_id=78416520]
 texture_filter = 1
 offset_left = -19.0
-offset_top = -92.0
+offset_top = -93.0
 offset_right = 21.0
-offset_bottom = -64.0
-theme_override_font_sizes/font_size = 20
+offset_bottom = -74.0
 text = "500"
 horizontal_alignment = 1
 

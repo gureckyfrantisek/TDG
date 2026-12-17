@@ -4,6 +4,7 @@ class_name Unit
 signal healthChanged(current_health)
 
 # Common params to override
+@export_enum("single", "multiple") var target = "single"
 @export var movement_speed = 100
 @export var max_health = 100
 var current_health = max_health # max health and health are used for health bar
@@ -72,7 +73,8 @@ func _physics_process(delta):
 	move_and_slide()
 	
 
-func handle_attack():
+func start_attack():
+	# sets up the attack
 	clean_detected_enemies()
 
 	if detected_enemies.is_empty():
@@ -97,6 +99,31 @@ func take_damage(enemy_damage):
 func deal_damage(body):
 	body.take_damage(damage)
 	
+	
+func handle_attack():
+	# chooses attack based on unit's target
+	if target == "single":
+		handle_attack_single()
+		
+	elif target == "multiple":
+		handle_attack_multiple()
+		
+		
+func handle_attack_multiple():
+	# does attack to all enemies in detected range
+	for enemy in detected_enemies:
+		deal_damage(enemy)
+		
+		
+func handle_attack_single():
+	# RIGHT NOW does attack to the first detected unit
+	# In future we should implement closest unit based on X axes
+	if len(detected_enemies) > 0:
+		# this ensures the enemy did not die already in this frame
+		deal_damage(detected_enemies[0])
+	
+	
+	
 func clean_detected_enemies():
 	detected_enemies = detected_enemies.filter(
 		func(enemy): return is_instance_valid(enemy)
@@ -109,7 +136,7 @@ func _on_area2D_body_entered(body):
 		#$AnimatedSprite2D.play("idle")
 
 	if attack_cooldown_timer.is_stopped():
-		handle_attack()
+		start_attack()
 	
 
 func _on_area2D_body_exited(body):
@@ -121,7 +148,7 @@ func _on_area2D_body_exited(body):
 
 func _on_attack_cooldown_timer_timeout():
 	print("TIMEOUT")
-	handle_attack()
+	start_attack()
 
 func _on_animated_sprite_animation_finished():
 	# if the annimation was attack, play idle
@@ -135,8 +162,7 @@ func _on_animated_sprite_animation_finished():
 	if $AnimatedSprite2D.animation == "attack_prefire":
 		clean_detected_enemies()
 		
-		for enemy in detected_enemies:
-			deal_damage(enemy)
+		handle_attack()
 		
 		$AnimatedSprite2D.play("attack_postfire")
 		
@@ -166,4 +192,4 @@ func _on_area_2d_area_entered(area: Area2D):
 	#$AnimatedSprite2D.play("idle")
 
 	if attack_cooldown_timer.is_stopped():
-		handle_attack()
+		start_attack()

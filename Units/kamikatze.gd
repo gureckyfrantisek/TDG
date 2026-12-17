@@ -7,4 +7,5 @@ func _ready():
 	damage = 120
 	attack_cooldown = 10
 	input_cooldown = 10
+	target = "multiple"
 	super._ready()
