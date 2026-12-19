@@ -6,9 +6,14 @@ extends Node2D
 
 @onready var left_spawner = $Spawners/Left
 @onready var right_spawner = $Spawners/Right
+@onready var units = $Units
 @onready var unit_icon_bar = $CanvasLayer/UnitIconBar
+@onready var left_budget_label = $CanvasLayer/LeftBudgetLabel
+@onready var right_budget_label = $CanvasLayer/RightBudgetLabel
 
 signal unit_spawned
+signal left_budget_changed
+signal right_budget_changed
 
 var game_settings = {
 	"left": {
@@ -25,6 +30,8 @@ var game_settings = {
 		"unit_4": "res://Units/kamikatze.tscn",
 		"unit_5": "",
 	},
+	"money_per_sec_left": 10,
+	"money_per_sec_right": 10
 }
 
 var unit_timers = {
@@ -42,8 +49,13 @@ var right_budget = 200
 func _ready():
 	init_round()
 
+func _process(delta: float) -> void:
+	left_budget += delta * game_settings.get("money_per_sec_left")
+	left_budget_changed.emit(left_budget)
+	right_budget += delta * game_settings.get("money_per_sec_right")
+	right_budget_changed.emit(right_budget)
+
 func _input(event: InputEvent) -> void:
-	print("Input received: ", event.as_text())
 	if not event.is_pressed() or event.is_echo():
 		return
 	
@@ -51,8 +63,6 @@ func _input(event: InputEvent) -> void:
 		for i in range(1, 6):
 			var action = side + "_unit_" + str(i)
 			
-			print(action, " exists: ", InputMap.has_action(action))
-			print(action, " matches: ", event.is_action_pressed(action))
 			if event.is_action_pressed(action):
 				handle_spawn(side, "unit_" + str(i))
 				return
@@ -75,6 +85,13 @@ func init_round():
 	# Setup cooldown icons
 	unit_icon_bar.set_game_settings(game_settings)
 	unit_spawned.connect(unit_icon_bar._on_unit_spawned)
+	
+	# Setup budget labels
+	left_budget_changed.connect(left_budget_label._on_budget_changed)
+	right_budget_changed.connect(right_budget_label._on_budget_changed)
+	
+	# Units spawned signal connection
+	units.child_entered_tree.connect(_on_unit_added)
 
 func announce_victory(side):
 	if side == "left":
@@ -177,16 +194,31 @@ func handle_spawn(side, unit_id):
 		if side == "left":
 			left_budget -= cost
 			left_spawner.spawn_unit(unit_scene)
+			left_budget_changed.emit(left_budget)
 		else:
 			right_budget -= cost
 			right_spawner.spawn_unit(unit_scene)
+			right_budget_changed.emit(right_budget)
 		
 		start_unit_timer(side, unit_id)
 		unit_spawned.emit(side, unit_id)
 
 func _on_main_menu_button_pressed():
+	get_tree().paused = false
 	return_to_menu()
 
 func _on_spawner_died(side):
 	announce_victory(side)
 	handle_game_end()
+
+func _on_unit_added(unit):
+	# When added, connect the death signal
+	if unit.has_signal("died"):
+		print("Signal died connected")
+		unit.died.connect(_on_unit_died)
+
+func _on_unit_died(side, kill_cost):
+	if side == "left":
+		right_budget += kill_cost
+	else:
+		left_budget += kill_cost

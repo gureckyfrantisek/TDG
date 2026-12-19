@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Unit
 
 signal health_changed(current_health)
+signal died(side, kill_cost)
 
 # Common params to override
 @export_enum("single", "multiple") var target = "single"
@@ -108,6 +109,7 @@ func take_damage(enemy_damage):
 	health_changed.emit(current_health)
 	if current_health <= 0:
 		print("AHHHHH")
+		died.emit(side, kill_cost)
 		queue_free()
 	
 	
