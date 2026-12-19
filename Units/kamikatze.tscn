@@ -337,6 +337,7 @@ size = Vector2(39, 28)
 
 [node name="kamikatze" type="CharacterBody2D" unique_id=1770177932]
 script = ExtResource("1_xo6h0")
+target = "multiple"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1213927268]
 position = Vector2(0, -11)

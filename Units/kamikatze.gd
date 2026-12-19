@@ -9,4 +9,5 @@ func _ready():
 	input_cooldown = 10
 	health_bar_position_x = -12
 	health_bar_position_x = -34
+	target = "multiple"
 	super._ready()

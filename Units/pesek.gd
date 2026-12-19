@@ -1,10 +1,10 @@
 extends Unit
 
 func _ready():
-	movement_speed = 200
-	max_health = 50
+	movement_speed = 500
+	max_health = 500
 	current_health = max_health
-	damage = 20
-	attack_cooldown = 3
+	damage = 2000
+	attack_cooldown = 1
 	input_cooldown = 10
 	super._ready()

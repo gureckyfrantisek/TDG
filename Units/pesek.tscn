@@ -116,7 +116,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack_postfire",
-"speed": 5.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -139,7 +139,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack_prefire",
-"speed": 5.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -205,7 +205,7 @@ shape = SubResource("RectangleShape2D_jtntq")
 texture_filter = 1
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_buriy")
-animation = &"attack_postfire"
+animation = &"attack_prefire"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1766739830]
 position = Vector2(0, -12)
