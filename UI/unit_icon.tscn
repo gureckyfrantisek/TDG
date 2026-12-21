@@ -231,6 +231,7 @@ animations = [{
 
 [node name="UnitIcon" type="Control" unique_id=1836918268]
 layout_mode = 3
+anchors_preset = 0
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_0shfw")
 

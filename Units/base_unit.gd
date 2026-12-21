@@ -147,6 +147,12 @@ func clean_detected_enemies():
 	)
 
 func _on_area2D_body_entered(body):
+	# check if unit is kamikatze and already attacked
+	var is_kamikatze = "killed_itself" in body
+	if is_kamikatze:
+		if body.killed_itself:
+			return
+			
 	if body.has_method("take_damage"):
 		detected_enemies.append(body)
 		is_fighting = true

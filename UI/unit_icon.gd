@@ -14,7 +14,10 @@ func set_character_sprite(sprite: AnimatedSprite2D):
 	character_sprite.add_child(sprite)
 	
 	var sprite_node = character_sprite.get_child(0)
-	sprite_node.play("idle")
+	if sprite_node.sprite_frames.has_animation("idle"):
+		sprite_node.play("idle")
+	else:
+		sprite_node.play("moving")
 
 func setup_cooldown(unit_input_cooldown):
 	var frame_count = cooldown_shadow.sprite_frames.get_frame_count("default")
@@ -31,4 +34,7 @@ func _on_cooldown_finished():
 
 func _on_sprite_added(sprite):
 	sprite.position.y = 0
-	sprite.play("idle")
+	if sprite.sprite_frames.has_animation("idle"):
+		sprite.play("idle")
+	else:
+		sprite.play("moving")

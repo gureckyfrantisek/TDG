@@ -1,4 +1,4 @@
-extends Unit
+extends KamikatzeUnit
 
 func _ready():
 	movement_speed = 25
