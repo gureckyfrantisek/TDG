@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c3k21tif620k1" path="res://Utils/spawner.tscn" id="2_xto7t"]
 [ext_resource type="PackedScene" uid="uid://cmmpoeu4by10t" path="res://UI/unit_icon_bar.tscn" id="3_uhyyw"]
 [ext_resource type="PackedScene" uid="uid://dkg04wwa3e4i0" path="res://Menus/pause_menu.tscn" id="3_xto7t"]
+[ext_resource type="FontFile" uid="uid://cj3wbjmgf37lc" path="res://Fonts/atomicsc.TTF" id="5_ecu0b"]
 [ext_resource type="Script" uid="uid://cjif5fod0g7bh" path="res://UI/budget_label.gd" id="5_t80w2"]
 [ext_resource type="Texture2D" uid="uid://bpidio682clxt" path="res://Assets/Visual/backgrounds/bg_purple_clouds.png" id="5_uhyyw"]
 
@@ -34,6 +35,8 @@ offset_left = 8.0
 offset_top = 27.0
 offset_right = -272.0
 offset_bottom = -130.0
+theme_override_fonts/font = ExtResource("5_ecu0b")
+theme_override_font_sizes/font_size = 6
 script = ExtResource("5_t80w2")
 
 [node name="RightBudgetLabel" type="Label" parent="CanvasLayer" unique_id=629560392]
@@ -45,6 +48,8 @@ offset_left = 272.0
 offset_top = 30.0
 offset_right = -8.0
 offset_bottom = -127.0
+theme_override_fonts/font = ExtResource("5_ecu0b")
+theme_override_font_sizes/font_size = 6
 horizontal_alignment = 2
 script = ExtResource("5_t80w2")
 
@@ -66,7 +71,7 @@ anchor_top = 0.25
 anchor_right = 1.0
 anchor_bottom = 0.5
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 vertical_alignment = 2
 

@@ -34,7 +34,8 @@ folder_colors={
 
 [gui]
 
-theme/custom_font="uid://cqccrh64u081i"
+theme/default_theme_scale=0.75
+theme/custom_font="uid://cj3wbjmgf37lc"
 
 [input]
 
