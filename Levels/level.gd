@@ -8,12 +8,13 @@ extends Node2D
 @onready var right_spawner = $Spawners/Right
 @onready var units = $Units
 @onready var unit_icon_bar = $CanvasLayer/UnitIconBar
-@onready var left_budget_label = $CanvasLayer/LeftBudgetLabel
-@onready var right_budget_label = $CanvasLayer/RightBudgetLabel
+@onready var left_budget_label = $CanvasLayer/MoneyBar/Left/Label
+@onready var right_budget_label = $CanvasLayer/MoneyBar/Right/Label
 
 signal unit_spawned
 signal left_budget_changed
 signal right_budget_changed
+signal money_from_kill(side)
 
 var game_settings = {
 	"left": {
@@ -218,6 +219,7 @@ func _on_unit_added(unit):
 		unit.died.connect(_on_unit_died)
 
 func _on_unit_died(side, kill_cost):
+	money_from_kill.emit(side)
 	if side == "left":
 		right_budget += kill_cost
 	else:
