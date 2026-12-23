@@ -20,17 +20,20 @@ func set_character_sprite(sprite: AnimatedSprite2D):
 		sprite_node.play("moving")
 
 func setup_cooldown(unit_input_cooldown):
-	var frame_count = cooldown_shadow.sprite_frames.get_frame_count("default")
-	var fps = frame_count / unit_input_cooldown
+	var frames = cooldown_shadow.sprite_frames
+	var frame_count = frames.get_frame_count("default")
+	var base_duration = frame_count / frames.get_animation_speed("default")
 	
-	cooldown_shadow.sprite_frames.set_animation_speed("default", fps)
+	cooldown_shadow.speed_scale = base_duration / unit_input_cooldown
 
 func start_cooldown():
 	cooldown_shadow.show()
+	cooldown_shadow.stop()
 	cooldown_shadow.play("default")
 
 func _on_cooldown_finished():
 	cooldown_shadow.hide()
+	print("Sprite cooldown finished")
 
 func _on_sprite_added(sprite):
 	sprite.position.y = 0
