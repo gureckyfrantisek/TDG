@@ -25,13 +25,23 @@ side = "right"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1005024158]
 
-[node name="MoneyBar" type="Node" parent="CanvasLayer" unique_id=1433621130]
+[node name="MoneyBar" type="Control" parent="CanvasLayer" unique_id=287942096]
+layout_mode = 3
+anchors_preset = 0
 
 [node name="Left" parent="CanvasLayer/MoneyBar" unique_id=277991750 instance=ExtResource("3_ecu0b")]
-position = Vector2(12, 35)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 35.0
+offset_right = 12.0
+offset_bottom = 35.0
 
 [node name="Right" parent="CanvasLayer/MoneyBar" unique_id=1856182109 instance=ExtResource("3_ecu0b")]
-position = Vector2(307, 35)
+layout_mode = 0
+offset_left = 307.0
+offset_top = 35.0
+offset_right = 307.0
+offset_bottom = 35.0
 side = "right"
 
 [node name="UnitIconBar" parent="CanvasLayer" unique_id=212632960 instance=ExtResource("3_uhyyw")]

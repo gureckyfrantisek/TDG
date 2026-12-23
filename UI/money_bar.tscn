@@ -6,7 +6,9 @@
 [ext_resource type="FontFile" uid="uid://cj3wbjmgf37lc" path="res://Fonts/atomicsc.TTF" id="3_lvd23"]
 [ext_resource type="Script" uid="uid://cjif5fod0g7bh" path="res://UI/budget_label.gd" id="4_nme5h"]
 
-[node name="MoneyBar" type="Node2D" unique_id=277991750]
+[node name="MoneyBar" type="Control" unique_id=1405824030]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_3wpmg")
 
 [node name="FlashSprite" type="Sprite2D" parent="." unique_id=644990677]
@@ -19,6 +21,7 @@ texture = ExtResource("3_5i4rq")
 
 [node name="Label" type="Label" parent="." unique_id=202353638]
 texture_filter = 1
+layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0

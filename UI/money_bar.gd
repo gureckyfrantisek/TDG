@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 @export_enum("left", "right") var side = "left"
 var flash_cooldown_timer = Timer.new()
