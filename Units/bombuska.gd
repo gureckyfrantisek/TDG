@@ -8,6 +8,6 @@ func _ready():
 	attack_cooldown = 10
 	input_cooldown = 10
 	health_bar_position_x = -12
-	health_bar_position_x = -34
+	health_bar_position_y = -34
 	target = "multiple"
 	super._ready()
