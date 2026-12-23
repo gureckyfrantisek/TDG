@@ -69,6 +69,9 @@ func _ready():
 	
 	# HealthBar setup
 	setup_health_bar()
+	
+	# Flash hit setup
+	animated_sprite.material = animated_sprite.material.duplicate()
 
 func _physics_process(delta):
 	if is_fighting:
@@ -107,6 +110,7 @@ func take_damage(enemy_damage):
 	current_health -= enemy_damage
 	print("HP left: ", current_health)
 	health_changed.emit(current_health)
+	flash()
 	if current_health <= 0:
 		print("AHHHHH")
 		died.emit(side, kill_cost)
@@ -145,6 +149,16 @@ func clean_detected_enemies():
 	detected_enemies = detected_enemies.filter(
 		func(enemy): return is_instance_valid(enemy)
 	)
+
+func flash():
+	var mat = animated_sprite.material
+	mat.set_shader_parameter("flash_amount", 1.0)
+	
+	# Wait 3 frames
+	for i in range(3):
+		await RenderingServer.frame_post_draw
+	
+	mat.set_shader_parameter("flash_amount", 0.0)
 
 func _on_area2D_body_entered(body):
 	# check if unit is kamikatze and already attacked

@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://d0t8v60nkhobk"]
 
 [ext_resource type="Script" uid="uid://ct5ydvd6cp3r3" path="res://Units/pesek.gd" id="1_k7vl0"]
+[ext_resource type="Shader" uid="uid://bh7ynbn0v477r" path="res://Assets/Visual/shaders/hit_flash.gdshader" id="2_bkpv2"]
 [ext_resource type="Texture2D" uid="uid://mxpntychfy31" path="res://Assets/Visual/pesek_animace/pesek-Sheet-new.png" id="3_bkpv2"]
 [ext_resource type="Texture2D" uid="uid://dkpsp2so5sn0v" path="res://Assets/Visual/pesek_animace/pesek-Sheet.png" id="3_jtntq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jtntq"]
 size = Vector2(14, 24)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_idxqm"]
+shader = ExtResource("2_bkpv2")
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1j7sj"]
 atlas = ExtResource("3_bkpv2")
@@ -203,6 +208,7 @@ shape = SubResource("RectangleShape2D_jtntq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1419694412]
 texture_filter = 1
+material = SubResource("ShaderMaterial_idxqm")
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_buriy")
 animation = &"attack_prefire"

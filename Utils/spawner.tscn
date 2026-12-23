@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dbqj7m3mt3eut" path="res://Utils/spawner.gd" id="1_yp5lu"]
 [ext_resource type="Texture2D" uid="uid://clxqt3ghg4erc" path="res://Assets/Visual/towers/base_fantasy_style-Sheet.png" id="2_jv884"]
+[ext_resource type="Shader" uid="uid://bh7ynbn0v477r" path="res://Assets/Visual/shaders/hit_flash.gdshader" id="2_qhpxb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wo05"]
+shader = ExtResource("2_qhpxb")
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhpxb"]
 atlas = ExtResource("2_jv884")
@@ -229,6 +234,7 @@ script = ExtResource("1_yp5lu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=304601454]
 texture_filter = 1
+material = SubResource("ShaderMaterial_7wo05")
 position = Vector2(0, -32)
 sprite_frames = SubResource("SpriteFrames_typgc")
 animation = &"idle"

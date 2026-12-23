@@ -8,6 +8,7 @@ var is_spawner = true
 @onready var units_node = get_node(^"../../Units")
 @onready var hp_label = $HPLabel
 @onready var area2D = $Area2D
+@onready var animated_sprite = $AnimatedSprite2D
 
 signal spawner_died
 
@@ -23,6 +24,7 @@ func _ready():
 		
 	$AnimatedSprite2D.play("idle")
 	
+	animated_sprite.material = animated_sprite.material.duplicate()
 	hp_label.text = str(current_health)
 	print(hp_label.text)
 
@@ -39,6 +41,7 @@ func spawn_unit(unit_resource: Resource) -> void:
 func take_damage(enemy_damage):
 	current_health -= enemy_damage
 	print("HP left: ", current_health)
+	flash()
 	if current_health <= 0:
 		print("AHHHHH from spawner")
 		spawner_died.emit(side)
@@ -46,3 +49,13 @@ func take_damage(enemy_damage):
 	
 	# Update the label
 	hp_label.text = str(current_health)
+
+func flash():
+	var mat = animated_sprite.material
+	mat.set_shader_parameter("flash_amount", 1.0)
+	
+	# Wait 3 frames
+	for i in range(3):
+		await RenderingServer.frame_post_draw
+	
+	mat.set_shader_parameter("flash_amount", 0.0)
