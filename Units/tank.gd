@@ -1,8 +1,7 @@
 extends Unit
 
-func _ready():
+func _init():
 	movement_speed = 30
 	damage = 3
 	max_health = 350
-	current_health = max_health
-	super._ready()
+	input_cooldown = 5

@@ -11,7 +11,7 @@ signal died(side, kill_cost)
 var current_health = max_health # max health and health are used for health bar
 @export var damage = 20
 @export var attack_cooldown = 2 # in seconds
-@export var input_cooldown = 10 # in seconds
+@export var input_cooldown = 2 # in seconds
 var is_moving = true
 var can_attack = true
 var is_fighting = false
@@ -37,6 +37,8 @@ var moving = true
 var direction = 1
 
 func _ready():
+	current_health = max_health
+	
 	if side == "left":
 		direction = 1
 		collision_layer = 1
