@@ -1,16 +1,14 @@
 [gd_scene format=3 uid="uid://b4cs67dqtq7d2"]
 
-[ext_resource type="Texture2D" uid="uid://cw6h3hn55i1ud" path="res://Assets/Visual/health_bar/health_bar_under.png" id="1_3y8gc"]
+[ext_resource type="Texture2D" uid="uid://csfoa4l5lcsgt" path="res://Assets/Visual/health_bar/health_bar_progress2.png" id="1_5weep"]
 [ext_resource type="Script" uid="uid://dl1v2vbd6ywa3" path="res://Utils/health_bar.gd" id="1_emekt"]
-[ext_resource type="Texture2D" uid="uid://dq2pgndvyhqkd" path="res://Assets/Visual/health_bar/health_bar_over.png" id="2_ejtyh"]
-[ext_resource type="Texture2D" uid="uid://c3irfvyba8fnm" path="res://Assets/Visual/health_bar/health_bar_progress.png" id="3_i23yy"]
+[ext_resource type="Texture2D" uid="uid://csr3x46dqhucb" path="res://Assets/Visual/health_bar/health_bar_under2.png" id="1_q8qyv"]
 
 [node name="HealthBar" type="TextureProgressBar" unique_id=1309964605]
 texture_filter = 1
 offset_right = 40.0
 offset_bottom = 40.0
 value = 81.0
-texture_under = ExtResource("1_3y8gc")
-texture_over = ExtResource("2_ejtyh")
-texture_progress = ExtResource("3_i23yy")
+texture_under = ExtResource("1_q8qyv")
+texture_progress = ExtResource("1_5weep")
 script = ExtResource("1_emekt")

@@ -105,7 +105,6 @@ func start_attack():
 	animated_sprite.play("attack_prefire")
 
 	attack_cooldown_timer.start()
-	print(attack_cooldown_timer.time_left)
 	
 
 func take_damage(enemy_damage):

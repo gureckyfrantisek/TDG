@@ -26,7 +26,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	flash_sprite.self_modulate.a = flash_cooldown_timer.time_left
-	print(flash_cooldown_timer.time_left)
 	
 	
 func flash(flash_side):
